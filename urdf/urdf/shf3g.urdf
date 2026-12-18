@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+  Standalone ROS 2 URDF for SHF3G
+  Sensing SHF3G compact monocular fisheye GMSL2 camera
+
+  TF Tree (standalone: 1 joint, 2 links; use *_macro.xacro for 2 joints + 2 links on robot):
+    shf3g_link (camera model center: +X fwd, +Y left, +Z up)
+      -> shf3g_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
+  Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Scale note: Already authored at true meter scale (25.1x25.1x43.8 mm); re-centered to REP-103 body frame
+  Mass note : Estimated whole-camera mass (45 g); replace with measured value if used for dynamics
+-->
+<robot name="shf3g">
+  <material name="sensing_camera_dark_gray">
+    <color rgba="0.2 0.2 0.22 1.0"/>
+  </material>
+
+  <link name="shf3g_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://sensing_camera_description/meshes/SHF3G.stl"/>
+      </geometry>
+      <material name="sensing_camera_dark_gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0.000172 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.043849 0.025492 0.025258"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.000172 0 0" rpy="0 0 0"/>
+      <mass value="0.045"/>
+      <inertia ixx="4.82932658e-06" ixy="0" ixz="0" iyy="9.60255613e-06" iyz="0" izz="9.64722341e-06"/>
+    </inertial>
+  </link>
+
+  <!-- Lens optical frame -->
+  <joint name="shf3g_optical_joint" type="fixed">
+    <origin xyz="0.020096 -0.000715 -0.000317" rpy="-1.570796327 0 -1.570796327"/>
+    <parent link="shf3g_link"/>
+    <child link="shf3g_optical_frame"/>
+  </joint>
+
+  <link name="shf3g_optical_frame"/>
+</robot>

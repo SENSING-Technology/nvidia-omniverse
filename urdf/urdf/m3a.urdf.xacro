@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- Standalone xacro entry for M3A (use with robot_state_publisher / RViz) -->
+<robot name="m3a" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="name" default="m3a"/>
+  <xacro:arg name="parent" default="base_link"/>
+
+  <xacro:include filename="$(find sensing_camera_description)/urdf/m3a_macro.xacro"/>
+
+  <link name="$(arg parent)"/>
+
+  <xacro:m3a name="$(arg name)" parent="$(arg parent)">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:m3a>
+</robot>

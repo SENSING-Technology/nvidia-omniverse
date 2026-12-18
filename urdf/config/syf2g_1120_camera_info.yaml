@@ -1,0 +1,32 @@
+# Standard ROS 2 camera_info for syf2g_1120
+# Source intrinsics from SYF2G_1120_camera_info.yaml
+# NOTE: Nominal CAD lens-front optical pose
+image_width: 1920
+image_height: 1200
+camera_name: syf2g_1120
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [566.233826, 0.0, 943.593994,
+         0.0, 565.930542, 596.682434,
+         0.0, 0.0, 1.0]
+distortion_model: equidistant
+distortion_coefficients:
+  rows: 1
+  cols: 4
+  data: [0.0337931141, -0.0179638974, 0.00203581434, -0.000134100803]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0,
+         0.0, 1.0, 0.0,
+         0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [566.233826, 0.0, 943.593994, 0.0,
+         0.0, 565.930542, 596.682434, 0.0,
+         0.0, 0.0, 1.0, 0.0]
+# projection type: unknown
+# focal length: 50.000 mm
+# hfov: 23.670 deg, vfov: 17.387 deg

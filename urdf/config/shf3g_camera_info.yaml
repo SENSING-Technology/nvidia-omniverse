@@ -1,0 +1,31 @@
+# Standard ROS 2 camera_info for shf3g
+# Source intrinsics from SHF3G_camera_info.yaml
+image_width: 2064
+image_height: 1552
+camera_name: shf3g
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [598.454224, 0.0, 1030.770874,
+         0.0, 598.790771, 775.811401,
+         0.0, 0.0, 1.0]
+distortion_model: equidistant
+distortion_coefficients:
+  rows: 1
+  cols: 4
+  data: [0.1298673, -0.0316199996, -0.00392899988, 0.00297300005]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0,
+         0.0, 1.0, 0.0,
+         0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [598.454224, 0.0, 1030.770874, 0.0,
+         0.0, 598.790771, 775.811401, 0.0,
+         0.0, 0.0, 1.0, 0.0]
+# projection type: unknown
+# focal length: 13.300 mm
+# hfov: 73.878 deg, vfov: 73.878 deg

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- Standalone xacro entry for SG3S_ISX031C_GMSL2F_H190XA (use with robot_state_publisher / RViz) -->
+<robot name="sg3s_isx031c_gmsl2f_h190xa" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="name" default="sg3s_isx031c_gmsl2f_h190xa"/>
+  <xacro:arg name="parent" default="base_link"/>
+
+  <xacro:include filename="$(find sensing_camera_description)/urdf/sg3s_isx031c_gmsl2f_h190xa_macro.xacro"/>
+
+  <link name="$(arg parent)"/>
+
+  <xacro:sg3s_isx031c_gmsl2f_h190xa name="$(arg name)" parent="$(arg parent)">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:sg3s_isx031c_gmsl2f_h190xa>
+</robot>

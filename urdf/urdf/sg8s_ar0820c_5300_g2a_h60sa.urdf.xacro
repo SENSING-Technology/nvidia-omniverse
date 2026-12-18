@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- Standalone xacro entry for SG8S_AR0820C_5300_G2A_H60SA (use with robot_state_publisher / RViz) -->
+<robot name="sg8s_ar0820c_5300_g2a_h60sa" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="name" default="sg8s_ar0820c_5300_g2a_h60sa"/>
+  <xacro:arg name="parent" default="base_link"/>
+
+  <xacro:include filename="$(find sensing_camera_description)/urdf/sg8s_ar0820c_5300_g2a_h60sa_macro.xacro"/>
+
+  <link name="$(arg parent)"/>
+
+  <xacro:sg8s_ar0820c_5300_g2a_h60sa name="$(arg name)" parent="$(arg parent)">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:sg8s_ar0820c_5300_g2a_h60sa>
+</robot>

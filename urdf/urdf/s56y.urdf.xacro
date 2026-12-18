@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<!-- Standalone xacro entry for S56Y (use with robot_state_publisher / RViz) -->
+<robot name="s56y" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="name" default="s56y"/>
+  <xacro:arg name="parent" default="base_link"/>
+  <xacro:arg name="baseline" default="0.06"/>
+
+  <xacro:include filename="$(find sensing_camera_description)/urdf/s56y_macro.xacro"/>
+
+  <link name="$(arg parent)"/>
+
+  <xacro:s56y name="$(arg name)" parent="$(arg parent)" baseline="$(arg baseline)">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:s56y>
+</robot>

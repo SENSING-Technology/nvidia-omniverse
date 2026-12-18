@@ -1,0 +1,31 @@
+# Standard ROS 2 camera_info for sg8s_ar0820c_5300_g2a_h30ya
+# Source intrinsics from SG8S_AR0820C_5300_G2A_H30YA_camera_info.yaml
+image_width: 3840
+image_height: 2160
+camera_name: sg8s_ar0820c_5300_g2a_h30ya
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [7344.810547, 0.0, 1951.153687,
+         0.0, 7346.557617, 1058.153442,
+         0.0, 0.0, 1.0]
+distortion_model: rational_polynomial
+distortion_coefficients:
+  rows: 1
+  cols: 8
+  data: [2.51109958, -17.1662407, 0.000504443306, -8.65635011e-05, -23.3354263, 2.73198342, -15.2272606, -32.493679]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0,
+         0.0, 1.0, 0.0,
+         0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [7344.810547, 0.0, 1951.153687, 0.0,
+         0.0, 7346.557617, 1058.153442, 0.0,
+         0.0, 0.0, 1.0, 0.0]
+# projection type: pinhole
+# focal length: 15.300 mm
+# hfov: 29.527 deg, vfov: 16.864 deg

@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+  Standalone ROS 2 URDF for SYF2G_1120
+  Sensing SYF2G-1120 compact monocular fisheye GMSL2 camera
+
+  TF Tree (standalone: 1 joint, 2 links; use *_macro.xacro for 2 joints + 2 links on robot):
+    syf2g_1120_link (camera model center: +X fwd, +Y left, +Z up)
+      -> syf2g_1120_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
+  Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Scale note: Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 25x25 mm housing, re-centered and de-tilted from CAD Fakra/Lens axes)
+  Mass note : Estimated whole-camera mass (45 g); replace with measured value if used for dynamics
+  Note      : Optical frame origin is derived from CAD LENS front tip (verify against factory extrinsics).
+-->
+<robot name="syf2g_1120">
+  <material name="sensing_camera_dark_gray">
+    <color rgba="0.2 0.2 0.22 1.0"/>
+  </material>
+
+  <link name="syf2g_1120_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://sensing_camera_description/meshes/SYF2G_1120.stl"/>
+      </geometry>
+      <material name="sensing_camera_dark_gray"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000833 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.041812 0.025 0.025018"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.000833 0 0" rpy="0 0 0"/>
+      <mass value="0.045"/>
+      <inertia ixx="4.69080325e-06" ixy="0" ixz="0" iyy="8.90297489e-06" iyz="0" izz="8.89970384e-06"/>
+    </inertial>
+  </link>
+
+  <!-- Lens optical frame -->
+  <joint name="syf2g_1120_optical_joint" type="fixed">
+    <origin xyz="0.018074 0 0.000009" rpy="-1.570796327 0 -1.570796327"/>
+    <parent link="syf2g_1120_link"/>
+    <child link="syf2g_1120_optical_frame"/>
+  </joint>
+
+  <link name="syf2g_1120_optical_frame"/>
+</robot>

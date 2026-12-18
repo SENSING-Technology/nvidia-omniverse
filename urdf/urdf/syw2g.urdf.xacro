@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- Standalone xacro entry for SYW2G (use with robot_state_publisher / RViz) -->
+<robot name="syw2g" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="name" default="syw2g"/>
+  <xacro:arg name="parent" default="base_link"/>
+
+  <xacro:include filename="$(find sensing_camera_description)/urdf/syw2g_macro.xacro"/>
+
+  <link name="$(arg parent)"/>
+
+  <xacro:syw2g name="$(arg name)" parent="$(arg parent)">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:syw2g>
+</robot>

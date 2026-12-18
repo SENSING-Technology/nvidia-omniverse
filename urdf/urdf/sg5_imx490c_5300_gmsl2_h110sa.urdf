@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+  Standalone ROS 2 URDF for SG5_IMX490C_5300_GMSL2_H110SA
+  Sensing SG5-IMX490C-5300-GMSL2-H110SA monocular automotive GMSL2 camera (110 deg HFOV)
+
+  TF Tree (standalone: 1 joint, 2 links; use *_macro.xacro for 2 joints + 2 links on robot):
+    sg5_imx490c_5300_gmsl2_h110sa_link (camera model center: +X fwd, +Y left, +Z up)
+      -> sg5_imx490c_5300_gmsl2_h110sa_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
+  Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Scale note: Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 40x40 mm housing)
+  Mass note : Estimated whole-camera mass (100 g); replace with measured value if used for dynamics
+-->
+<robot name="sg5_imx490c_5300_gmsl2_h110sa">
+  <material name="sensing_camera_dark_gray">
+    <color rgba="0.2 0.2 0.22 1.0"/>
+  </material>
+
+  <link name="sg5_imx490c_5300_gmsl2_h110sa_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://sensing_camera_description/meshes/SG5_IMX490C_5300_GMSL2_H110SA.stl"/>
+      </geometry>
+      <material name="sensing_camera_dark_gray"/>
+    </visual>
+    <collision>
+      <origin xyz="0.004581 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.057897 0.04 0.04"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.004581 0 0" rpy="0 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="2.66666676e-05" ixy="0" ixz="0" iyy="4.12670492e-05" iyz="0" izz="4.12670491e-05"/>
+    </inertial>
+  </link>
+
+  <!-- Lens optical frame -->
+  <joint name="sg5_imx490c_5300_gmsl2_h110sa_optical_joint" type="fixed">
+    <origin xyz="0.031529 -0.000006 0.000112" rpy="-1.570796327 0 -1.570796327"/>
+    <parent link="sg5_imx490c_5300_gmsl2_h110sa_link"/>
+    <child link="sg5_imx490c_5300_gmsl2_h110sa_optical_frame"/>
+  </joint>
+
+  <link name="sg5_imx490c_5300_gmsl2_h110sa_optical_frame"/>
+</robot>

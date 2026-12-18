@@ -1,0 +1,32 @@
+# Standard ROS 2 camera_info for sg8s_ar0820c_5300_g2a_h60sa
+# Source intrinsics from Camera Models/ParamOut/SG8S-AR0820C-5300-G2A-H60SA/H60SA-I07106508.txt
+# NOTE: Restored authoritative 8-param pinhole calibration from factory ParamOut (legacy YAML mislabeled as equidistant)
+image_width: 3840
+image_height: 2160
+camera_name: sg8s_ar0820c_5300_g2a_h60sa
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [3782.280396, 0.0, 1923.136068,
+         0.0, 3780.761773, 1093.973714,
+         0.0, 0.0, 1.0]
+distortion_model: rational_polynomial
+distortion_coefficients:
+  rows: 1
+  cols: 8
+  data: [9.40336063, 11.8050241, -0.0005210832, -0.0009684935, 16.8201431, 9.73321116, 15.2806144, 25.8786557]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0,
+         0.0, 1.0, 0.0,
+         0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [3782.280396, 0.0, 1923.136068, 0.0,
+         0.0, 3780.761773, 1093.973714, 0.0,
+         0.0, 0.0, 1.0, 0.0]
+# projection type: fisheyeEquidistant
+# focal length: 7.870 mm
+# hfov: 54.254 deg, vfov: 32.152 deg

@@ -1,0 +1,31 @@
+# Standard ROS 2 camera_info for m3a
+# Source intrinsics from M3A_camera_info.yaml
+image_width: 1920
+image_height: 1536
+camera_name: m3a
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [567.763794, 0.0, 961.707275,
+         0.0, 567.709351, 770.925415,
+         0.0, 0.0, 1.0]
+distortion_model: equidistant
+distortion_coefficients:
+  rows: 1
+  cols: 4
+  data: [0.032708507, -0.0111927995, -0.00497080898, 0.00189181208]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0,
+         0.0, 1.0, 0.0,
+         0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [567.763794, 0.0, 961.707275, 0.0,
+         0.0, 567.709351, 770.925415, 0.0,
+         0.0, 0.0, 1.0, 0.0]
+# projection type: unknown
+# focal length: 18.148 mm
+# hfov: 60.000 deg, vfov: 45.690 deg

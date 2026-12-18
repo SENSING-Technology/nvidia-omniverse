@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!--
+  Standard ROS 2 camera macro for M3A
+  Sensing M3A compact monocular fisheye camera module (pigtail cable & Fakra plug omitted)
+
+  TF Tree (2 joints, 2 links in macro; REP-103 / REP-105):
+    parent -> ${name}_link (camera model center: +X fwd, +Y left, +Z up)
+           -> ${name}_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
+  Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Scale note: Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 17x17 mm head + 33 mm rear flange housing, trailing pigtail cable and Fakra plug removed)
+  Mass note : Estimated camera-head mass without pigtail cable (35 g); replace with measured value if used for dynamics
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="m3a" params="name:=m3a parent *origin">
+    <!-- External robot/arm attachment joint -->
+    <joint name="${name}_mount_joint" type="fixed">
+      <xacro:insert_block name="origin"/>
+      <parent link="${parent}"/>
+      <child link="${name}_link"/>
+    </joint>
+
+    <link name="${name}_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://sensing_camera_description/meshes/M3A.stl"/>
+        </geometry>
+        <material name="${name}_dark_gray">
+          <color rgba="0.2 0.2 0.22 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="-0.002453 0 -0.00315" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.039742 0.033 0.0233"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="-0.002453 0 -0.00315" rpy="0 0 0"/>
+        <mass value="0.035"/>
+        <inertia ixx="4.75969066e-06" ixy="0" ixz="0" iyy="6.19007012e-06" iyz="0" izz="7.78287997e-06"/>
+      </inertial>
+    </link>
+
+    <!-- Lens optical frame -->
+    <joint name="${name}_optical_joint" type="fixed">
+      <origin xyz="0.015418 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+      <parent link="${name}_link"/>
+      <child link="${name}_optical_frame"/>
+    </joint>
+
+    <link name="${name}_optical_frame"/>
+  </xacro:macro>
+</robot>

@@ -1,0 +1,32 @@
+# Standard ROS 2 camera_info for syw2g
+# Source intrinsics from SYW2G_camera_info.yaml
+# NOTE: Nominal CAD lens-front optical pose
+image_width: 1920
+image_height: 1200
+camera_name: syw2g
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [985.571716, 0.0, 921.005554,
+         0.0, 985.664062, 586.827087,
+         0.0, 0.0, 1.0]
+distortion_model: rational_polynomial
+distortion_coefficients:
+  rows: 1
+  cols: 8
+  data: [1.18778718, 0.370639294, -0.000547837408, 0.000384838902, 0.0155122513, 1.5717454, 0.731235683, 0.0917682424]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0,
+         0.0, 1.0, 0.0,
+         0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [985.571716, 0.0, 921.005554, 0.0,
+         0.0, 985.664062, 586.827087, 0.0,
+         0.0, 0.0, 1.0, 0.0]
+# projection type: unknown
+# focal length: 50.000 mm
+# hfov: 23.670 deg, vfov: 17.387 deg

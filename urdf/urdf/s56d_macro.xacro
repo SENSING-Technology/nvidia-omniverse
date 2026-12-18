@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!--
+  Standard ROS 2 stereo camera macro for S56D
+  Sensing S56D stereo GMSL2 camera (60 mm nominal baseline)
+
+  TF Tree (3 joints, 3 links in macro; REP-103 / REP-105):
+    parent -> ${name}_link (camera model center: +X fwd, +Y left, +Z up)
+               |- ${name}_left_optical_frame  (left ROS optical frame: +X right, +Y down, +Z fwd)
+               |- ${name}_right_optical_frame (right ROS optical frame: +X right, +Y down, +Z fwd)
+  Optical      : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Scale note   : Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 84x27 mm housing, 60.0 mm nominal baseline)
+  Baseline note: Nominal CAD baseline is 0.060 m; camera_info calibration YAML pending.
+  Mass note    : Estimated whole-camera mass (145 g); replace with measured value if used for dynamics
+  Note         : Optical frames are placed at CAD Lens1/Lens0 front tips (provisional until calibrated).
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="s56d" params="name:=s56d parent baseline:=0.06 *origin">
+    <!-- External robot/arm attachment joint -->
+    <joint name="${name}_mount_joint" type="fixed">
+      <xacro:insert_block name="origin"/>
+      <parent link="${parent}"/>
+      <child link="${name}_link"/>
+    </joint>
+
+    <link name="${name}_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://sensing_camera_description/meshes/S56D.stl"/>
+        </geometry>
+        <material name="${name}_dark_gray">
+          <color rgba="0.2 0.2 0.22 1.0"/>
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="-0.000176 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.043347 0.084 0.027"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="-0.000176 0 0" rpy="0 0 0"/>
+        <mass value="0.145"/>
+        <inertia ixx="9.40687454e-05" ixy="0" ixz="0" iyy="3.15128976e-05" iyz="0" izz="0.000107964142"/>
+      </inertial>
+    </link>
+
+    <!-- Left Lens Optical Frame -->
+    <joint name="${name}_left_optical_joint" type="fixed">
+      <origin xyz="0.019497 ${baseline/2.0} 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+      <parent link="${name}_link"/>
+      <child link="${name}_left_optical_frame"/>
+    </joint>
+
+    <link name="${name}_left_optical_frame"/>
+
+    <!-- Right Lens Optical Frame -->
+    <joint name="${name}_right_optical_joint" type="fixed">
+      <origin xyz="0.019497 ${-baseline/2.0} 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+      <parent link="${name}_link"/>
+      <child link="${name}_right_optical_frame"/>
+    </joint>
+
+    <link name="${name}_right_optical_frame"/>
+  </xacro:macro>
+</robot>

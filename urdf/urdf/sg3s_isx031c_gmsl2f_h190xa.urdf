@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+  Standalone ROS 2 URDF for SG3S_ISX031C_GMSL2F_H190XA
+  Sensing SG3S-ISX031C-GMSL2F-H190XA monocular surround-view fisheye camera (190 deg HFOV)
+
+  TF Tree (standalone: 1 joint, 2 links; use *_macro.xacro for 2 joints + 2 links on robot):
+    sg3s_isx031c_gmsl2f_h190xa_link (camera model center: +X fwd, +Y left, +Z up)
+      -> sg3s_isx031c_gmsl2f_h190xa_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
+  Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Scale note: Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 25x25 mm housing, re-centered and de-tilted from oblique CAD world pose)
+  Mass note : Estimated whole-camera mass (55 g); replace with measured value if used for dynamics
+-->
+<robot name="sg3s_isx031c_gmsl2f_h190xa">
+  <material name="sensing_camera_dark_gray">
+    <color rgba="0.2 0.2 0.22 1.0"/>
+  </material>
+
+  <link name="sg3s_isx031c_gmsl2f_h190xa_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://sensing_camera_description/meshes/SG3S_ISX031C_GMSL2F_H190XA.stl"/>
+      </geometry>
+      <material name="sensing_camera_dark_gray"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.000299 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.045542 0.025002 0.025018"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.000299 0 0" rpy="0 0 0"/>
+      <mass value="0.055"/>
+      <inertia ixx="5.73377762e-06" ixy="0" ixz="0" iyy="1.23747808e-05" iyz="0" izz="1.23712511e-05"/>
+    </inertial>
+  </link>
+
+  <!-- Lens optical frame -->
+  <joint name="sg3s_isx031c_gmsl2f_h190xa_optical_joint" type="fixed">
+    <origin xyz="0.020472 0 0.000009" rpy="-1.570796327 0 -1.570796327"/>
+    <parent link="sg3s_isx031c_gmsl2f_h190xa_link"/>
+    <child link="sg3s_isx031c_gmsl2f_h190xa_optical_frame"/>
+  </joint>
+
+  <link name="sg3s_isx031c_gmsl2f_h190xa_optical_frame"/>
+</robot>

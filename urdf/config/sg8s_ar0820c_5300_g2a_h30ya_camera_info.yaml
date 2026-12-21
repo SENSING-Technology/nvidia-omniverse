@@ -26,6 +26,5 @@ projection_matrix:
   data: [7344.810547, 0.0, 1951.153687, 0.0,
          0.0, 7346.557617, 1058.153442, 0.0,
          0.0, 0.0, 1.0, 0.0]
-# projection type: pinhole
-# focal length: 15.300 mm
-# hfov: 29.527 deg, vfov: 16.864 deg
+# focal length: 15.424 mm (2.1 um pixel pitch)
+# projection type: pinhole (rational_polynomial)

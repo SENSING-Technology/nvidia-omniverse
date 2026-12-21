@@ -2,7 +2,7 @@
 """Launch Isaac Sim 6.0 GUI and load all 17 refactored standard camera URDFs in a clean showroom grid.
 
 Usage:
-    /home/sensing/isaacsim6/python.sh sensing_camera_description/scripts/preview_in_isaacsim.py
+    <ISAAC_SIM_PATH>/python.sh sensing_camera_description/scripts/preview_in_isaacsim.py
 """
 
 from __future__ import annotations

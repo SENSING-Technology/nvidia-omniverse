@@ -123,8 +123,9 @@ def validate_xacro_xml(path: Path) -> None:
     assert "http://www.ros.org/wiki/xacro" in text, f"{path}: missing xacro xmlns"
 
 
-def validate_camera_info_yaml(path: Path) -> None:
-    data = yaml.safe_load(path.read_text())
+def validate_camera_info_yaml(path: Path, pixel_pitch_um: float) -> None:
+    text = path.read_text()
+    data = yaml.safe_load(text)
     for key in (
         "image_width", "image_height", "camera_name",
         "camera_matrix", "distortion_model", "distortion_coefficients",
@@ -139,6 +140,22 @@ def validate_camera_info_yaml(path: Path) -> None:
     assert data["projection_matrix"]["rows"] == 3 and data["projection_matrix"]["cols"] == 4
     assert len(data["projection_matrix"]["data"]) == 12
     assert len(data["distortion_coefficients"]["data"]) == data["distortion_coefficients"]["cols"]
+
+    # Guard against stale/corrupted metadata comments from legacy USD exports
+    dm = str(data["distortion_model"])
+    fx = float(data["camera_matrix"]["data"][0])
+    expected_efl_mm = fx * pixel_pitch_um * 1e-3
+    assert "# projection type: unknown" not in text, f"{path}: stale 'projection type: unknown' comment"
+    if dm != "equidistant":
+        assert "fisheye" not in text.lower() or "mislabeled" in text.lower(), (
+            f"{path}: pinhole YAML contains contradictory fisheye comment"
+        )
+    fl_lines = [l for l in text.splitlines() if l.startswith("# focal length:")]
+    assert fl_lines, f"{path}: missing '# focal length:' comment"
+    fl_val = float(fl_lines[0].split(":")[1].strip().split()[0])
+    assert abs(fl_val - expected_efl_mm) < 0.02, (
+        f"{path}: focal length comment {fl_val:.3f} mm != fx*pixel_pitch {expected_efl_mm:.3f} mm"
+    )
 
 
 def main() -> int:
@@ -208,13 +225,12 @@ def main() -> int:
             )
             extra = f" recess={spec.entrance_pupil_recess_m*1000:.3g}mm"
 
-        # Verify camera_info YAMLs (where calibration is present)
+        # Verify camera_info YAMLs (all 21 cameras across all 17 models must be calibrated)
         yaml_count = 0
         for opt in spec.opticals:
-            if opt.source_yaml is None:
-                continue
             yml = pkg_root / "config" / f"{spec.slug}{opt.yaml_out_suffix}_camera_info.yaml"
-            validate_camera_info_yaml(yml)
+            assert yml.is_file(), f"{spec.model_id}: missing required camera_info YAML {yml}"
+            validate_camera_info_yaml(yml, spec.pixel_pitch_um)
             yaml_count += 1
 
         print(
@@ -223,6 +239,13 @@ def main() -> int:
             f"size_mm=({ext[0]*1000:5.1f}x{ext[1]*1000:5.1f}x{ext[2]*1000:5.1f}) "
             f"yamls={yaml_count}{extra}"
         )
+
+    # Guard against hardcoded host paths in package files
+    self_path = Path(__file__).resolve()
+    for pat in ("README.md", "urdf/*", "config/*.yaml", "launch/*.py", "scripts/*.py"):
+        for fp in pkg_root.glob(pat):
+            if fp.is_file() and fp.resolve() != self_path:
+                assert "/home/" not in fp.read_text(errors="ignore"), f"Hardcoded host path found in {fp}"
 
     print("ALL CHECKS PASSED")
     return 0

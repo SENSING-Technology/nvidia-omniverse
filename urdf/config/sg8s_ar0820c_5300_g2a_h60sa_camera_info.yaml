@@ -27,6 +27,5 @@ projection_matrix:
   data: [3782.280396, 0.0, 1923.136068, 0.0,
          0.0, 3780.761773, 1093.973714, 0.0,
          0.0, 0.0, 1.0, 0.0]
-# projection type: fisheyeEquidistant
-# focal length: 7.870 mm
-# hfov: 54.254 deg, vfov: 32.152 deg
+# focal length: 7.943 mm (2.1 um pixel pitch)
+# projection type: pinhole (rational_polynomial)

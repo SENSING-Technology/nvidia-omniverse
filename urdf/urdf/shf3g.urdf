@@ -6,7 +6,7 @@
   TF Tree (standalone: 1 joint, 2 links; use *_macro.xacro for 2 joints + 2 links on robot):
     shf3g_link (camera model center: +X fwd, +Y left, +Z up)
       -> shf3g_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
-  Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Optical   : Entrance pupil set 2 mm recessed inside front lens vertex
   Scale note: Already authored at true meter scale (25.1x25.1x43.8 mm); re-centered to REP-103 body frame
   Mass note : Datasheet weight <50 g (nominal 45 g); replace with measured value if used for dynamics
 -->

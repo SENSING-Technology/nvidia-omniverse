@@ -6,7 +6,7 @@
   TF Tree (2 joints, 2 links in macro; REP-103 / REP-105):
     parent -> ${name}_link (camera model center: +X fwd, +Y left, +Z up)
            -> ${name}_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
-  Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Optical   : Entrance pupil set 2 mm recessed inside front lens vertex
   Scale note: Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 25x25 mm housing, re-centered and de-tilted from oblique CAD world pose)
   Mass note : Datasheet weight <50 g (nominal 45 g); replace with measured value if used for dynamics
 -->

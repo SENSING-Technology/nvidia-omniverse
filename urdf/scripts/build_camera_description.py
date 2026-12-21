@@ -876,6 +876,7 @@ def build_camera_info_yaml(
     camera_name: str,
     scale_factor: float,
     extra_notes: list[str],
+    pixel_pitch_um: float = 3.0,
     repo_root: Path | None = None,
 ) -> None:
     """Convert source camera_info YAML (or factory calibration override) into standard ROS 2 format."""
@@ -918,15 +919,12 @@ def build_camera_info_yaml(
                 D[3] = old_k4 * 1e-5
                 notes.append(f"Fixed legacy S56C k4 missing e-5 exponent ({old_k4:.6f} -> {D[3]:.9g}, matching s56c_camera_info_binding_notes.md)")
 
-        for line in raw_text.splitlines():
-            if line.startswith("# focal length:"):
-                try:
-                    val = float(line.split(":")[1].strip().split()[0]) * scale_factor
-                    comment_lines.append(f"# focal length: {val:.3f} mm")
-                except Exception:
-                    comment_lines.append(line)
-            elif line.startswith("# hfov:") or line.startswith("# projection type:"):
-                comment_lines.append(line)
+        # Compute authoritative physical EFL and projection type from K and official pixel pitch
+        # (never copy corrupted legacy USD-export comments such as 50.000 mm / unknown / mislabeled fisheye)
+        efl_mm = fx * pixel_pitch_um * 1e-3
+        proj_label = "equidistant" if dist_model == "equidistant" else f"pinhole ({dist_model})"
+        comment_lines.append(f"# focal length: {efl_mm:.3f} mm ({pixel_pitch_um:g} um pixel pitch)")
+        comment_lines.append(f"# projection type: {proj_label}")
 
     lines = [
         f"# Standard ROS 2 camera_info for {camera_name}",
@@ -975,7 +973,7 @@ def render_mono_macro(spec: CameraModelSpec, mesh_info: dict, opt_poses: list[di
     ox, oy, oz = opt["xyz"]
     mesh_uri = f"package://{PKG_NAME}/meshes/{spec.model_id}.stl"
     extra = f"\n  Note      : {spec.extra_urdf_note}" if spec.extra_urdf_note else ""
-    pupil_note = f"Nominal entrance pupil set {spec.entrance_pupil_recess_m * 1000:.1f} mm recessed inside front lens vertex"
+    pupil_note = f"Entrance pupil set {fmt(spec.entrance_pupil_recess_m * 1000, prec=3)} mm recessed inside front lens vertex"
 
     return f"""<?xml version="1.0"?>
 <!--
@@ -1043,7 +1041,7 @@ def render_mono_standalone_urdf(spec: CameraModelSpec, mesh_info: dict, opt_pose
     mesh_uri = f"package://{PKG_NAME}/meshes/{spec.model_id}.stl"
     neg_half_pi = fmt(-HALF_PI, prec=9)
     extra = f"\n  Note      : {spec.extra_urdf_note}" if spec.extra_urdf_note else ""
-    pupil_note = f"Nominal entrance pupil set {spec.entrance_pupil_recess_m * 1000:.1f} mm recessed inside front lens vertex"
+    pupil_note = f"Entrance pupil set {fmt(spec.entrance_pupil_recess_m * 1000, prec=3)} mm recessed inside front lens vertex"
 
     return f"""<?xml version="1.0"?>
 <!--
@@ -1106,7 +1104,7 @@ def render_stereo_macro(spec: CameraModelSpec, mesh_info: dict, opt_poses: list[
     cam_z = float(0.5 * (left["xyz"][2] + right["xyz"][2]))
     mesh_uri = f"package://{PKG_NAME}/meshes/{spec.model_id}.stl"
     extra = f"\n  Note         : {spec.extra_urdf_note}" if spec.extra_urdf_note else ""
-    pupil_note = f"Nominal entrance pupil set {spec.entrance_pupil_recess_m * 1000:.1f} mm recessed inside front lens vertex"
+    pupil_note = f"Entrance pupil set {fmt(spec.entrance_pupil_recess_m * 1000, prec=3)} mm recessed inside front lens vertex"
 
     return f"""<?xml version="1.0"?>
 <!--
@@ -1187,7 +1185,7 @@ def render_stereo_standalone_urdf(spec: CameraModelSpec, mesh_info: dict, opt_po
     mesh_uri = f"package://{PKG_NAME}/meshes/{spec.model_id}.stl"
     neg_half_pi = fmt(-HALF_PI, prec=9)
     extra = f"\n  Note         : {spec.extra_urdf_note}" if spec.extra_urdf_note else ""
-    pupil_note = f"Nominal entrance pupil set {spec.entrance_pupil_recess_m * 1000:.1f} mm recessed inside front lens vertex"
+    pupil_note = f"Entrance pupil set {fmt(spec.entrance_pupil_recess_m * 1000, prec=3)} mm recessed inside front lens vertex"
 
     return f"""<?xml version="1.0"?>
 <!--
@@ -1322,11 +1320,15 @@ def build_model(repo_root: Path, pkg_root: Path, spec: CameraModelSpec) -> dict:
         notes = []
         if opt.note:
             notes.append(opt.note)
-        if spec.model_id == "S56C":
-            notes.append(
-                "Verify k4 distortion coefficient against factory calibration before production use."
-            )
-        build_camera_info_yaml(src_yaml, dst_yaml, cam_name, spec.scale_factor, notes, repo_root=repo_root)
+        build_camera_info_yaml(
+            src_yaml,
+            dst_yaml,
+            cam_name,
+            spec.scale_factor,
+            notes,
+            pixel_pitch_um=spec.pixel_pitch_um,
+            repo_root=repo_root,
+        )
         yaml_outputs.append(dst_yaml)
 
     return {

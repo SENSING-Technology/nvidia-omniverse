@@ -26,6 +26,5 @@ projection_matrix:
   data: [516.376709, 0.0, 959.280945, 0.0,
          0.0, 516.384766, 767.324768, 0.0,
          0.0, 0.0, 1.0, 0.0]
-# projection type: unknown
-# focal length: 15.300 mm
-# hfov: 66.337 deg, vfov: 66.337 deg
+# focal length: 1.549 mm (3 um pixel pitch)
+# projection type: equidistant

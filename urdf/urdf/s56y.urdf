@@ -7,7 +7,7 @@
     s56y_link (camera model center: +X fwd, +Y left, +Z up)
       |- s56y_left_optical_frame  (left ROS optical frame: +X right, +Y down, +Z fwd)
       |- s56y_right_optical_frame (right ROS optical frame: +X right, +Y down, +Z fwd)
-  Optical      : Nominal entrance pupil set 4.5 mm recessed inside front lens vertex
+  Optical      : Entrance pupil set 4.456 mm recessed inside front lens vertex
   Scale note   : Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 84x27 mm housing, 60.0 mm nominal baseline)
   Baseline note: Nominal CAD baseline is 0.060 m; override the 'baseline' xacro parameter for per-unit stereo calibration (factory sample H130TA-D60-I12160005: 0.060050 m).
   Mass note    : Official S56Y datasheet weight: 85 +/- 10 g

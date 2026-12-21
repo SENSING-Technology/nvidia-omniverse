@@ -6,7 +6,7 @@
   TF Tree (standalone: 1 joint, 2 links; use *_macro.xacro for 2 joints + 2 links on robot):
     sg8s_ar0820c_5300_g2a_h120ya_link (camera model center: +X fwd, +Y left, +Z up)
       -> sg8s_ar0820c_5300_g2a_h120ya_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
-  Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Optical   : Entrance pupil set 2 mm recessed inside front lens vertex
   Scale note: Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 30x30 mm housing)
   Mass note : Datasheet weight <80 g (nominal 72 g); replace with measured value if used for dynamics
 -->

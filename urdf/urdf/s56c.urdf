@@ -7,7 +7,7 @@
     s56c_link (camera model center: +X fwd, +Y left, +Z up)
       |- s56c_left_optical_frame  (left ROS optical frame: +X right, +Y down, +Z fwd)
       |- s56c_right_optical_frame (right ROS optical frame: +X right, +Y down, +Z fwd)
-  Optical      : Nominal entrance pupil set 0.4 mm recessed inside front lens vertex
+  Optical      : Entrance pupil set 0.37 mm recessed inside front lens vertex
   Scale note   : Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 84x30 mm housing, 60.0 mm nominal baseline)
   Baseline note: Nominal CAD baseline is 0.060 m; override the 'baseline' xacro parameter for per-unit stereo calibration (e.g. 0.058826 m).
   Mass note    : Datasheet weight <200 g (nominal 150 g); replace with measured value if used for dynamics

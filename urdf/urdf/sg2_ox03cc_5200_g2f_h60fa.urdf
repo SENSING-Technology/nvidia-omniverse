@@ -6,7 +6,7 @@
   TF Tree (standalone: 1 joint, 2 links; use *_macro.xacro for 2 joints + 2 links on robot):
     sg2_ox03cc_5200_g2f_h60fa_link (camera model center: +X fwd, +Y left, +Z up)
       -> sg2_ox03cc_5200_g2f_h60fa_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
-  Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Optical   : Entrance pupil set 2 mm recessed inside front lens vertex
   Scale note: Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 30x30x30 mm housing, 5.8 mm focal length)
   Mass note : Datasheet weight <50 g (nominal 48 g); replace with measured value if used for dynamics
 -->

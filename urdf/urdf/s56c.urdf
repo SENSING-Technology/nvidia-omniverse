@@ -7,10 +7,10 @@
     s56c_link (camera model center: +X fwd, +Y left, +Z up)
       |- s56c_left_optical_frame  (left ROS optical frame: +X right, +Y down, +Z fwd)
       |- s56c_right_optical_frame (right ROS optical frame: +X right, +Y down, +Z fwd)
-  Optical      : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Optical      : Nominal entrance pupil set 0.4 mm recessed inside front lens vertex
   Scale note   : Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 84x30 mm housing, 60.0 mm nominal baseline)
   Baseline note: Nominal CAD baseline is 0.060 m; override the 'baseline' xacro parameter for per-unit stereo calibration (e.g. 0.058826 m).
-  Mass note    : Estimated whole-camera mass (150 g); replace with measured value if used for dynamics
+  Mass note    : Datasheet weight <200 g (nominal 150 g); replace with measured value if used for dynamics
 -->
 <robot name="s56c">
   <material name="sensing_camera_dark_gray">
@@ -40,7 +40,7 @@
 
   <!-- Left Lens Optical Frame -->
   <joint name="s56c_left_optical_joint" type="fixed">
-    <origin xyz="0.019493 0.03 0" rpy="-1.570796327 0 -1.570796327"/>
+    <origin xyz="0.021123 0.03 0" rpy="-1.570796327 0 -1.570796327"/>
     <parent link="s56c_link"/>
     <child link="s56c_left_optical_frame"/>
   </joint>
@@ -49,7 +49,7 @@
 
   <!-- Right Lens Optical Frame -->
   <joint name="s56c_right_optical_joint" type="fixed">
-    <origin xyz="0.019493 -0.03 0" rpy="-1.570796327 0 -1.570796327"/>
+    <origin xyz="0.021123 -0.03 0" rpy="-1.570796327 0 -1.570796327"/>
     <parent link="s56c_link"/>
     <child link="s56c_right_optical_frame"/>
   </joint>

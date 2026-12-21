@@ -198,7 +198,7 @@ def main() -> int:
                 assert abs(gap_mm - expected_recess_mm) < 0.02, (
                     f"{spec.model_id} {side}: expected recess {expected_recess_mm:.2f} mm, got {gap_mm:.2f} mm"
                 )
-            extra = f" baseline={baseline*1000:.2f}mm recess=2.0mm"
+            extra = f" baseline={baseline*1000:.2f}mm recess={spec.entrance_pupil_recess_m*1000:.3g}mm"
         else:
             assert info["links"] == 2 and info["joints"] == 1, f"{spec.model_id}: mono must be 2 links / 1 joint"
             p_opt = info["poses"][f"{spec.slug}_optical_frame"][:3, 3]
@@ -206,7 +206,7 @@ def main() -> int:
             assert abs(gap_mm - expected_recess_mm) < 0.02, (
                 f"{spec.model_id}: expected recess {expected_recess_mm:.2f} mm, got {gap_mm:.2f} mm"
             )
-            extra = " recess=2.0mm"
+            extra = f" recess={spec.entrance_pupil_recess_m*1000:.3g}mm"
 
         # Verify camera_info YAMLs (where calibration is present)
         yaml_count = 0

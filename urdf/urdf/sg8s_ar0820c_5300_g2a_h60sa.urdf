@@ -8,7 +8,7 @@
       -> sg8s_ar0820c_5300_g2a_h60sa_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
   Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
   Scale note: Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 30x30 mm housing)
-  Mass note : Estimated whole-camera mass (75 g); replace with measured value if used for dynamics
+  Mass note : Datasheet weight <80 g (nominal 70 g); replace with measured value if used for dynamics
 -->
 <robot name="sg8s_ar0820c_5300_g2a_h60sa">
   <material name="sensing_camera_dark_gray">
@@ -31,8 +31,8 @@
     </collision>
     <inertial>
       <origin xyz="-0.00045 0 0" rpy="0 0 0"/>
-      <mass value="0.075"/>
-      <inertia ixx="1.12500065e-05" ixy="0" ixz="0" iyy="2.42366696e-05" iyz="0" izz="2.42366673e-05"/>
+      <mass value="0.07"/>
+      <inertia ixx="1.05000061e-05" ixy="0" ixz="0" iyy="2.26208916e-05" iyz="0" izz="2.26208895e-05"/>
     </inertial>
   </link>
 

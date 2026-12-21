@@ -1,17 +1,17 @@
 <?xml version="1.0"?>
 <!--
   Standard ROS 2 stereo camera macro for S56D
-  Sensing S56D stereo GMSL2 camera (60 mm nominal baseline)
+  Sensing S56D stereo GMSL2 camera (60 mm nominal baseline, 2560x1984, 140 deg HFOV)
 
   TF Tree (3 joints, 3 links in macro; REP-103 / REP-105):
     parent -> ${name}_link (camera model center: +X fwd, +Y left, +Z up)
                |- ${name}_left_optical_frame  (left ROS optical frame: +X right, +Y down, +Z fwd)
                |- ${name}_right_optical_frame (right ROS optical frame: +X right, +Y down, +Z fwd)
-  Optical      : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Optical      : Nominal entrance pupil set 4.5 mm recessed inside front lens vertex
   Scale note   : Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 84x27 mm housing, 60.0 mm nominal baseline)
-  Baseline note: Nominal CAD baseline is 0.060 m; camera_info calibration YAML pending.
-  Mass note    : Estimated whole-camera mass (145 g); replace with measured value if used for dynamics
-  Note         : Optical frames are placed at CAD Lens1/Lens0 front tips (provisional until calibrated).
+  Baseline note: Nominal CAD baseline is 0.060 m; override the 'baseline' xacro parameter for per-unit stereo calibration (factory sample: 0.059947 m).
+  Mass note    : Official S56D datasheet weight: 82 +/- 10 g
+  Note         : Optical origin recessed 4.456 mm behind front lens surface per official S56D datasheet.
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="s56d" params="name:=s56d parent baseline:=0.06 *origin">
@@ -40,14 +40,14 @@
       </collision>
       <inertial>
         <origin xyz="-0.000176 0 0" rpy="0 0 0"/>
-        <mass value="0.145"/>
-        <inertia ixx="9.40687454e-05" ixy="0" ixz="0" iyy="3.15128976e-05" iyz="0" izz="0.000107964142"/>
+        <mass value="0.082"/>
+        <inertia ixx="5.31974974e-05" ixy="0" ixz="0" iyy="1.78210869e-05" iyz="0" izz="6.10555835e-05"/>
       </inertial>
     </link>
 
     <!-- Left Lens Optical Frame -->
     <joint name="${name}_left_optical_joint" type="fixed">
-      <origin xyz="0.019497 ${baseline/2.0} 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+      <origin xyz="0.017041 ${baseline/2.0} 0" rpy="${-pi/2} 0 ${-pi/2}"/>
       <parent link="${name}_link"/>
       <child link="${name}_left_optical_frame"/>
     </joint>
@@ -56,7 +56,7 @@
 
     <!-- Right Lens Optical Frame -->
     <joint name="${name}_right_optical_joint" type="fixed">
-      <origin xyz="0.019497 ${-baseline/2.0} 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+      <origin xyz="0.017041 ${-baseline/2.0} 0" rpy="${-pi/2} 0 ${-pi/2}"/>
       <parent link="${name}_link"/>
       <child link="${name}_right_optical_frame"/>
     </joint>

@@ -1,22 +1,22 @@
 # Standard ROS 2 camera_info for s56c_left
-# Source intrinsics from S56C_Camera_camera_info.yaml
-# NOTE: Left lens (Lens_left)
+# Source intrinsics from S56C_Camera_1_camera_info.yaml
+# NOTE: Left lens (camera0, +Y)
 # NOTE: Verify k4 distortion coefficient against factory calibration before production use.
-# NOTE: Fixed legacy S56C k4 missing e-5 exponent (2.249288 -> 2.24928808e-05, matching s56c_camera_info_binding_notes.md)
+# NOTE: Fixed legacy S56C k4 missing e-5 exponent (8.594377 -> 8.59437656e-05, matching s56c_camera_info_binding_notes.md)
 image_width: 2560
 image_height: 1984
 camera_name: s56c_left
 camera_matrix:
   rows: 3
   cols: 3
-  data: [1193.366455, 0.0, 1297.218872,
-         0.0, 1193.435669, 994.254578,
+  data: [1194.224487, 0.0, 1297.348877,
+         0.0, 1194.179565, 1004.341370,
          0.0, 0.0, 1.0]
 distortion_model: equidistant
 distortion_coefficients:
   rows: 1
   cols: 4
-  data: [-0.0812446028, 0.00113500003, -0.000760300027, 2.24928808e-05]
+  data: [-0.0804710016, 0.0013, -0.000959999976, 8.59437656e-05]
 rectification_matrix:
   rows: 3
   cols: 3
@@ -26,9 +26,9 @@ rectification_matrix:
 projection_matrix:
   rows: 3
   cols: 4
-  data: [1193.366455, 0.0, 1297.218872, 0.0,
-         0.0, 1193.435669, 994.254578, 0.0,
+  data: [1194.224487, 0.0, 1297.348877, 0.0,
+         0.0, 1194.179565, 1004.341370, 0.0,
          0.0, 0.0, 1.0, 0.0]
 # projection type: unknown
-# focal length: 2.160 mm
-# hfov: 49.685 deg, vfov: 49.685 deg
+# focal length: 2.180 mm
+# hfov: 49.283 deg, vfov: 49.283 deg

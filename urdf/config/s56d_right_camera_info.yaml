@@ -1,0 +1,34 @@
+# Standard ROS 2 camera_info for s56d_right
+# Source intrinsics from factory omni-radtan s56d/paramOut.txt (CAM1, Right)
+# NOTE: Right lens (camera1, -Y), converted from factory omni-radtan
+image_width: 2560
+image_height: 1984
+camera_name: s56d_right
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [1174.019777, 0.0, 1275.560883,
+         0.0, 1173.520162, 984.674996,
+         0.0, 0.0, 1.0]
+distortion_model: equidistant
+distortion_coefficients:
+  rows: 1
+  cols: 4
+  data: [-0.07397963, 0.00559408, -0.00562108, 0.00107347]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0,
+         0.0, 1.0, 0.0,
+         0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [1174.019777, 0.0, 1275.560883, 0.0,
+         0.0, 1173.520162, 984.674996, 0.0,
+         0.0, 0.0, 1.0, 0.0]
+# conversion: omni-radtan -> OpenCV equidistant fisheye (fit RMS=0.524 px, P95=1.065 px, max_theta=85.0 deg)
+# raw factory omni (CAM1): xi=3.5887208455, fx=5384.9920186943, fy=5382.7204573087, cx=1275.1101984462, cy=984.7444081403, k1=-0.2772256649, k2=1.8438408279, p1=-0.0003349510, p2=0.0017270659 (calib RMS=0.3517 px)
+# raw factory stereo CAM0->CAM1: T=[-59.946648, -0.001509, 0.202463] mm, R=[0.99999693, 0.00054330, 0.00241573; -0.00054773, 0.99999817, 0.00183280; -0.00241473, -0.00183412, 0.99999540]
+# focal length: 2.642 mm (2.25 um pixel pitch, paraxial omni f/(1+xi)=2.640 mm)
+# projection type: equidistant

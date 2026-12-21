@@ -7,10 +7,10 @@
     parent -> ${name}_link (camera model center: +X fwd, +Y left, +Z up)
                |- ${name}_left_optical_frame  (left ROS optical frame: +X right, +Y down, +Z fwd)
                |- ${name}_right_optical_frame (right ROS optical frame: +X right, +Y down, +Z fwd)
-  Optical      : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
+  Optical      : Nominal entrance pupil set 0.4 mm recessed inside front lens vertex
   Scale note   : Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 84x30 mm housing, 60.0 mm nominal baseline)
   Baseline note: Nominal CAD baseline is 0.060 m; override the 'baseline' xacro parameter for per-unit stereo calibration (e.g. 0.058826 m).
-  Mass note    : Estimated whole-camera mass (150 g); replace with measured value if used for dynamics
+  Mass note    : Datasheet weight <200 g (nominal 150 g); replace with measured value if used for dynamics
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="s56c" params="name:=s56c parent baseline:=0.06 *origin">
@@ -46,7 +46,7 @@
 
     <!-- Left Lens Optical Frame -->
     <joint name="${name}_left_optical_joint" type="fixed">
-      <origin xyz="0.019493 ${baseline/2.0} 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+      <origin xyz="0.021123 ${baseline/2.0} 0" rpy="${-pi/2} 0 ${-pi/2}"/>
       <parent link="${name}_link"/>
       <child link="${name}_left_optical_frame"/>
     </joint>
@@ -55,7 +55,7 @@
 
     <!-- Right Lens Optical Frame -->
     <joint name="${name}_right_optical_joint" type="fixed">
-      <origin xyz="0.019493 ${-baseline/2.0} 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+      <origin xyz="0.021123 ${-baseline/2.0} 0" rpy="${-pi/2} 0 ${-pi/2}"/>
       <parent link="${name}_link"/>
       <child link="${name}_right_optical_frame"/>
     </joint>

@@ -1,0 +1,34 @@
+# Standard ROS 2 camera_info for s36a_right
+# Source intrinsics from factory omni-radtan H120TA-D60-I11210150/paramOut.txt (CAM1, Right)
+# NOTE: Right lens (camera1, -Y), converted from factory omni-radtan
+image_width: 1920
+image_height: 1536
+camera_name: s36a_right
+camera_matrix:
+  rows: 3
+  cols: 3
+  data: [985.128698, 0.0, 959.961196,
+         0.0, 985.153372, 775.761130,
+         0.0, 0.0, 1.0]
+distortion_model: equidistant
+distortion_coefficients:
+  rows: 1
+  cols: 4
+  data: [-0.04424372, -0.01720013, 0.0006203, 0.0005]
+rectification_matrix:
+  rows: 3
+  cols: 3
+  data: [1.0, 0.0, 0.0,
+         0.0, 1.0, 0.0,
+         0.0, 0.0, 1.0]
+projection_matrix:
+  rows: 3
+  cols: 4
+  data: [985.128698, 0.0, 959.961196, 0.0,
+         0.0, 985.153372, 775.761130, 0.0,
+         0.0, 0.0, 1.0, 0.0]
+# conversion: omni-radtan -> OpenCV equidistant fisheye (fit RMS=0.681 px, P95=1.371 px, max_theta=82.4 deg)
+# raw factory omni-radtan (CAM1): xi=3.5296745871, fx=4461.7432268262, fy=4461.7622490364, cx=959.4118045551, cy=775.9615220144, k1=0.2712117215, k2=-4.4418196858, p1=-0.0013952039, p2=0.0031304954 (calib RMS=0.2005 px)
+# raw factory stereo CAM0->CAM1: T=[-60.036830, -0.140108, 0.132035] mm, R=[0.99997968, -0.00637280, -0.00014573; 0.00637268, 0.99997936, -0.00081379; 0.00015091, 0.00081285, 0.99999966]
+# focal length: 2.955 mm (3.0 um pixel pitch, paraxial omni f/(1+xi)=2.955 mm)
+# projection type: equidistant

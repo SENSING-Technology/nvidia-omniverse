@@ -8,7 +8,7 @@
            -> ${name}_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
   Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
   Scale note: Corrected 10x unit mismatch (CAD authored in mm, USD metersPerUnit=0.01 -> 30x30x30 mm housing, 5.8 mm focal length)
-  Mass note : Estimated whole-camera mass (65 g); replace with measured value if used for dynamics
+  Mass note : Datasheet weight <50 g (nominal 48 g); replace with measured value if used for dynamics
 -->
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:macro name="sg2_ox03cc_5200_g2f_h60fa" params="name:=sg2_ox03cc_5200_g2f_h60fa parent *origin">
@@ -37,8 +37,8 @@
       </collision>
       <inertial>
         <origin xyz="0.000865 0 0" rpy="0 0 0"/>
-        <mass value="0.065"/>
-        <inertia ixx="9.75000096e-06" ixy="0" ixz="0" iyy="1.8626027e-05" iyz="0" izz="1.86260269e-05"/>
+        <mass value="0.048"/>
+        <inertia ixx="7.20000071e-06" ixy="0" ixz="0" iyy="1.37546046e-05" iyz="0" izz="1.37546045e-05"/>
       </inertial>
     </link>
 

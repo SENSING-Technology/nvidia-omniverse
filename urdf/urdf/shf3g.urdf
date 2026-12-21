@@ -8,7 +8,7 @@
       -> shf3g_optical_frame (ROS optical frame: +X right, +Y down, +Z fwd)
   Optical   : Nominal entrance pupil set 2.0 mm recessed inside front lens vertex
   Scale note: Already authored at true meter scale (25.1x25.1x43.8 mm); re-centered to REP-103 body frame
-  Mass note : Estimated whole-camera mass (45 g); replace with measured value if used for dynamics
+  Mass note : Datasheet weight <50 g (nominal 45 g); replace with measured value if used for dynamics
 -->
 <robot name="shf3g">
   <material name="sensing_camera_dark_gray">
